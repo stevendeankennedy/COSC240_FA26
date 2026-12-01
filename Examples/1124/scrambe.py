@@ -1,17 +1,18 @@
 def permu(permList, nameList):
     if len(nameList) == 0: # base (no names from nameList are left)
-        print(permList)
+        print(", ".join(permList))
         return
     else: # recursive
         for i in range(len(nameList)):
             name = nameList[i]
             remaining_names = nameList[:i] + nameList[i+1:]
 
-            #newPermList = []
-            #newPermList.append(name)
-            permList.append(name)
-            permu(permList, remaining_names)
-            permList.pop()
+            newPermList = permList.copy()
+            newPermList.append(name)
+            permu(newPermList, remaining_names)
+            #permList.append(name)
+            #permu(permList, remaining_names)
+            #permList.pop()
 
 p = []
 n = ['Julia', 'Lucas', 'Mia']
